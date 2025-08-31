@@ -1,0 +1,405 @@
+
+:root {
+  --bg: #0f1720;              /* used only for wrapper in dark mode (overridden) */
+  --surface: #ffffff;
+  --text: #0b1220;
+  --muted: #6b7280;
+  --brand: #7c5cff;
+  --brand-2: #22c6dc;
+  --accent: #ff8a65;
+  --glass: rgba(255,255,255,0.06);
+  --radius: 14px;
+  --card-shadow: 0 8px 30px rgba(11,15,20,0.06);
+  --focus: 3px solid rgba(124,92,255,0.18);
+  --container: 1100px;
+  --max-width: 1100px;
+}
+
+/* Light theme defaults (applied via .light-theme helper) */
+.light-theme {
+  --bg: #f7fafc;
+  --surface: #ffffff;
+  --text: #0b1220;
+  --muted: #6b7280;
+  --card-shadow: 0 8px 30px rgba(15,23,42,0.06);
+}
+
+/* Dark theme overrides (applied when checkbox checked altering .site-wrapper) */
+.site-wrapper {
+  --bg: #f7fafc;  /* default light (overridden by .light-theme or checkbox) */
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  transition: background .35s ease, color .25s ease;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Hide native checkbox visually (still accessible) */
+.theme-toggle {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* When checkbox is checked, swap to dark palette */
+#theme-toggle:checked ~ .site-wrapper {
+  --bg: #0b0f14;
+  --surface: #0f1720;
+  --text: #e6edf3;
+  --muted: #9aa6b2;
+  --card-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+
+/* -------------------------
+   Utility & Layout
+   ------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: transparent;   /* wrapper handles the bg */
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 20px;
+}
+
+
+/* -------------------------
+   Cards
+   ------------------------- */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  padding: 18px;
+  margin: 5px;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+
+/* -------------------------
+   Text
+   ------------------------- */
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: .92rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+
+/* -------------------------
+   Focus (Accessibility)
+   ------------------------- */
+a:focus,
+button:focus,
+.btn:focus {
+  outline: var(--focus);
+  outline-offset: 4px;
+}
+
+
+/* -------------------------
+   Header / Nav
+   ------------------------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  backdrop-filter: blur(8px);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* brand */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 10;
+  font-size: 10;
+}
+
+.brand img {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid transparent;
+}
+
+.brand .title {
+  line-height: 1;
+}
+
+/* .brand .title .dot {
+  color: var(--brand);
+} */
+
+/* nav links */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-weight: 700;
+  transition: color .18s, background .18s, transform .12s;
+}
+
+.nav a:hover {
+  color: #fff;
+  background: linear-gradient(90deg, var(--brand), var(--brand-2));
+  transform: translateY(-2px);
+}
+
+/* toggle button (label) */
+.toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  background: rgba(0,0,0,0.06);
+  color: var(--text);
+  border: 1px solid rgba(0,0,0,0.04);
+  font-weight: 800;
+}
+
+.toggle-btn .sun {
+  display: none;
+}
+
+#theme-toggle:checked ~ .site-wrapper .toggle-btn {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+#theme-toggle:checked ~ .site-wrapper .toggle-btn .sun {
+  display: inline-block;
+}
+
+#theme-toggle:checked ~ .site-wrapper .toggle-btn .moon {
+  display: none;
+}
+
+/* small nav collapse on small screens */
+.nav-collapsible {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+@media (max-width:900px) {
+  .nav a:not(.cta) {
+    display: none;   /* keep cta or toggle visible */
+  }
+  .nav .mobile-show {
+    display: inline-flex;  /* optional */
+  }
+}
+
+/* CTA button */
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 10px 16px;
+  margin: 5px;
+  border-radius: 999px;
+  font-weight: 800;
+  border: 2px solid var(--brand);
+  color: var(--brand);
+  background: transparent;
+}
+
+.btn.primary {
+  background: linear-gradient(90deg, var(--brand), var(--brand-2));
+  color: #fff;
+  border: none;
+}
+
+
+/* -------------------------
+   HERO
+   ------------------------- */
+.hero {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 32px;
+  align-items: center;
+  padding: 48px 0;
+}
+
+.photo {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid var(--brand);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* text */
+.title {
+  font-size: 1.2rem;
+  color: var(--brand);
+  font-weight: 900;
+  margin: 6px 0;
+}
+
+.sub {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.lead {
+  color: var(--muted);
+  margin: 12px 0 18px;
+  max-width: 58ch;
+}
+
+/* pills */
+.pill {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(0,0,0,0.04);
+  font-weight: 800;
+  margin: 4px;
+}
+
+
+/* -------------------------
+   Grid / Timeline / Projects
+   ------------------------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.timeline .item {
+  padding: 12px 14px;
+  margin: 15px;
+  border-left: 4px solid var(--brand);
+  border-radius: 8px;
+}
+
+/* project card extra */
+.project-meta {
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+
+/* -------------------------
+   Footer
+   ------------------------- */
+.footer {
+  text-align: center;
+  padding: 28px;
+  color: var(--muted);
+  margin-top: 36px;
+}
+
+
+/* -------------------------
+   Responsive tweaks
+   ------------------------- */
+@media (max-width:860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 36px 0;
+  }
+
+  .photo {
+    margin: 0 auto;
+    width: 180px;
+    height: 180px;
+  }
+
+  .nav {
+    gap: 8px;
+  }
+
+  .brand img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .grid {
+    gap: 12px;
+  }
+}
+
+/* small screen */
+@media (max-width:480px) {
+  .title {
+    font-size: 1.7rem;
+  }
+
+  .btn {
+    padding: 8px 12px;
+    font-size: .95rem;
+  }
+}
+
+
+/* -------------------------
+   Small polish
+   ------------------------- */
+:focus {
+  outline: none;
+}
